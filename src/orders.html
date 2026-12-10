@@ -1,0 +1,23 @@
+{% set title = 'Orders' %}
+{% set filename = 'orders.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+{#
+    StoreSight: this page has no hard-coded widgets.
+    Everything below is rendered from src/static/ui/orders.json by
+    assets/js/storesight/main.js. Edit the JSON to change the page.
+#}
+<div id="ss-root" data-spec="ui/orders.json">
+    <div class="page-heading">
+        <div class="placeholder-glow"><span class="placeholder col-4 col-md-2 rounded"></span></div>
+    </div>
+</div>
+<noscript><div class="alert alert-light-warning">StoreSight needs JavaScript to render this page.</div></noscript>
+{% endblock %}
+
+{% block js %}
+
+<script type="module" src="assets/js/storesight/main.js"></script>
+{% endblock %}

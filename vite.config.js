@@ -30,7 +30,7 @@ const getVariables = (mode) => {
     Object.keys(files).forEach((filename) => {
         if (filename.includes('layouts')) filename = `layouts/${filename}`
         variables[filename + '.html'] = {
-            web_title: "Mazer Admin Dashboard",
+            web_title: "StoreSight Admin",
             sidebarItems,
             horizontalMenuItems,
             isDev: mode === 'development'
@@ -148,6 +148,11 @@ export default defineConfig((env) => ({
             '~perfect-scrollbar': resolve(__dirname, 'node_modules/perfect-scrollbar'),
             '~@fontsource': resolve(__dirname, 'node_modules/@fontsource'),
         }
+    },
+    server: {
+        // `npm run api` serves the mock REST API on :3001; proxy it so the
+        // browser can call /api/... on the same origin during development
+        proxy: { '/api': 'http://localhost:3001' },
     },
     build: {
         emptyOutDir: false,

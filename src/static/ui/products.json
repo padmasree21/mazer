@@ -1,0 +1,74 @@
+{
+  "page": {
+    "title": "Products",
+    "subtitle": "Catalogue and stock levels. Items at or below their reorder level are flagged."
+  },
+  "rows": [
+    {
+      "items": [
+        {
+          "col": "col-12",
+          "type": "notice",
+          "data": "lowStock",
+          "tone": "danger",
+          "icon": "bi-exclamation-octagon",
+          "title": "{count} products need restocking",
+          "item": "{name}: {stock} left (reorder at {reorderLevel})",
+          "maxItems": 6
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "col": "col-12 col-xl-8",
+          "type": "cardGrid",
+          "title": "Catalogue",
+          "resource": "products",
+          "itemCol": "col-12 col-sm-6 col-xxl-4",
+          "chipsFrom": "categories",
+          "chipKey": "category",
+          "titleKey": "name",
+          "metaKey": "sku",
+          "priceKey": "price",
+          "statusKey": "stockStatus",
+          "sort": { "by": "name", "order": "asc" },
+          "sortOptions": [
+            { "value": "name:asc", "label": "Name A–Z" },
+            { "value": "price:asc", "label": "Price: low to high" },
+            { "value": "price:desc", "label": "Price: high to low" },
+            { "value": "stock:asc", "label": "Stock: lowest first" },
+            { "value": "rating:desc", "label": "Top rated" }
+          ],
+          "badges": { "In stock": "success", "Low stock": "warning", "Out of stock": "danger" },
+          "edit": {
+            "fields": [
+              { "name": "price", "label": "Price (₹)", "type": "number", "min": 1, "step": 1, "required": true },
+              { "name": "stock", "label": "Units in stock", "type": "number", "min": 0, "step": 1, "required": true },
+              { "name": "reorderLevel", "label": "Reorder level", "type": "number", "min": 0, "step": 1, "required": true, "help": "Flag as low stock at or below this number." }
+            ]
+          }
+        },
+        {
+          "col": "col-12 col-xl-4",
+          "type": "form",
+          "title": "Add a product",
+          "subtitle": "This form is generated from JSON",
+          "resource": "products",
+          "mode": "create",
+          "successText": "Product added",
+          "defaults": { "rating": 0 },
+          "submitLabel": "Add product",
+          "fields": [
+            { "name": "name", "label": "Product name", "type": "text", "required": true, "minLength": 3, "col": "col-12" },
+            { "name": "sku", "label": "SKU", "type": "text", "required": true, "pattern": "[A-Z]{3}-[0-9]{4}", "placeholder": "HOM-1234", "invalidText": "Use the format ABC-1234.", "col": "col-12" },
+            { "name": "category", "label": "Category", "type": "select", "optionsFrom": "categories", "required": true, "col": "col-12" },
+            { "name": "price", "label": "Price (₹)", "type": "number", "min": 1, "required": true },
+            { "name": "stock", "label": "Opening stock", "type": "number", "min": 0, "required": true },
+            { "name": "reorderLevel", "label": "Reorder level", "type": "number", "min": 0, "default": 10, "required": true, "col": "col-12" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "page": {
+    "title": "Orders",
+    "subtitle": "Search, filter and update orders. Click a row to see line items."
+  },
+  "rows": [
+    {
+      "items": [
+        {
+          "col": "col-12",
+          "type": "table",
+          "title": "All orders",
+          "resource": "orders",
+          "pageSize": 10,
+          "pageSizes": [10, 25, 50],
+          "sort": { "by": "placedAt", "order": "desc" },
+          "search": { "placeholder": "Order ID, customer, city or payment…" },
+          "filters": [
+            { "key": "status", "label": "Statuses", "options": ["Processing", "Shipped", "Delivered", "Returned", "Cancelled"] },
+            { "key": "payment", "label": "Payment methods", "options": ["UPI", "Card", "COD", "Net Banking"] }
+          ],
+          "export": true,
+          "rowAction": { "view": "orderDetail" },
+          "badges": { "Delivered": "success", "Shipped": "info", "Processing": "warning", "Returned": "secondary", "Cancelled": "danger" },
+          "columns": [
+            { "key": "id", "label": "Order", "cell": "mono", "sortable": true },
+            { "key": "customer.name", "label": "Customer", "cell": "person", "meta": "customer.email", "sortable": true },
+            { "key": "customer.city", "label": "City", "sortable": true, "hideBelow": "lg" },
+            { "key": "placedAt", "label": "Placed", "format": "datetime", "sortable": true, "hideBelow": "md" },
+            { "key": "itemCount", "label": "Items", "format": "number", "align": "center", "hideBelow": "lg" },
+            { "key": "payment", "label": "Payment", "hideBelow": "xl" },
+            { "key": "status", "label": "Status", "cell": "badge", "sortable": true },
+            { "key": "total", "label": "Amount", "format": "currency", "align": "end", "sortable": true }
+          ]
+        }
+      ]
+    }
+  ]
+}

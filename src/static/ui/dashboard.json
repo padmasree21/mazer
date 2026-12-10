@@ -1,0 +1,190 @@
+{
+  "page": {
+    "title": "Store Overview",
+    "subtitle": "Sales, orders and stock health for the last 30 days"
+  },
+  "rows": [
+    {
+      "items": [
+        {
+          "col": "col-12",
+          "type": "notice",
+          "data": "lowStock",
+          "tone": "warning",
+          "icon": "bi-box-seam",
+          "title": "{count} products are low or out of stock",
+          "item": "{name} ({stock} left)",
+          "maxItems": 4,
+          "link": {
+            "href": "products.html",
+            "text": "Review stock"
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "col": "col-12",
+          "type": "kpis",
+          "data": "kpis",
+          "args": {
+            "windowDays": 30
+          },
+          "card": false
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "col": "col-12 col-xl-8",
+          "type": "chart",
+          "chart": "area",
+          "title": "Monthly performance",
+          "subtitle": "All channels, last 12 complete months",
+          "data": "salesTrend",
+          "args": {
+            "months": 12,
+            "completeOnly": true
+          },
+          "x": "month",
+          "xFormat": "month",
+          "switchable": true,
+          "series": [
+            {
+              "key": "revenue",
+              "name": "Revenue",
+              "format": "compactCurrency"
+            },
+            {
+              "key": "orders",
+              "name": "Orders",
+              "format": "number",
+              "color": "#f59f00"
+            }
+          ]
+        },
+        {
+          "col": "col-12 col-xl-4",
+          "type": "chart",
+          "chart": "donut",
+          "title": "Revenue by category",
+          "subtitle": "Delivered, shipped and processing orders",
+          "data": "categoryRevenue",
+          "label": "label",
+          "value": "value",
+          "format": "currency",
+          "totalFormat": "compactCurrency",
+          "height": 330
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "col": "col-12 col-xl-8",
+          "type": "table",
+          "title": "Recent orders",
+          "data": "recentOrders",
+          "args": {
+            "limit": 6
+          },
+          "paginate": false,
+          "footer": false,
+          "link": {
+            "href": "orders.html",
+            "text": "All orders"
+          },
+          "rowAction": {
+            "view": "orderDetail"
+          },
+          "badges": {
+            "Delivered": "success",
+            "Shipped": "info",
+            "Processing": "warning",
+            "Returned": "secondary",
+            "Cancelled": "danger"
+          },
+          "columns": [
+            {
+              "key": "id",
+              "label": "Order",
+              "cell": "mono"
+            },
+            {
+              "key": "customer.name",
+              "label": "Customer",
+              "cell": "person",
+              "meta": "customer.city"
+            },
+            {
+              "key": "placedAt",
+              "label": "Placed",
+              "format": "datetime",
+              "hideBelow": "md"
+            },
+            {
+              "key": "status",
+              "label": "Status",
+              "cell": "badge"
+            },
+            {
+              "key": "total",
+              "label": "Amount",
+              "format": "currency",
+              "align": "end"
+            }
+          ]
+        },
+        {
+          "col": "col-12 col-xl-4",
+          "type": "list",
+          "title": "Best sellers",
+          "subtitle": "Units sold",
+          "data": "topProducts",
+          "args": {
+            "limit": 5
+          },
+          "label": "name",
+          "value": "unitsSold",
+          "format": "number"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "col": "col-12 col-lg-7",
+          "type": "chart",
+          "chart": "bar",
+          "title": "Orders by status",
+          "data": "statusCounts",
+          "x": "label",
+          "distributed": true,
+          "height": 280,
+          "series": [
+            {
+              "key": "value",
+              "name": "Orders",
+              "format": "number"
+            }
+          ]
+        },
+        {
+          "col": "col-12 col-lg-5",
+          "type": "list",
+          "title": "Top cities",
+          "subtitle": "By revenue",
+          "data": "topCities",
+          "args": {
+            "limit": 5
+          },
+          "label": "label",
+          "value": "value",
+          "format": "compactCurrency"
+        }
+      ]
+    }
+  ]
+}
