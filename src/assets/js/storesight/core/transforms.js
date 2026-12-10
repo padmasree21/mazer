@@ -62,7 +62,9 @@ export function computeKpis({ orders, meta }, windowDays = 30) {
 
     const revenue = (list) => list.reduce((s, o) => s + o.total, 0)
     const aov = (list) => (list.length ? Math.round(revenue(list) / list.length) : 0)
-    const sessions = meta.sessions || {}
+    // Sessions are stored per 30 days; scale them to the requested window
+    const scale = windowDays / 30
+    const sessions = { last30: (meta.sessions?.last30 || 0) * scale, prev30: (meta.sessions?.prev30 || 0) * scale }
     const conv = (n, visits) => (visits ? Math.round((n / visits) * 10000) / 100 : 0)
 
     const make = (key, label, value, prev, format, icon, tone) => ({
