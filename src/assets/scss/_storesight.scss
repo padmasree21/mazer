@@ -1,0 +1,95 @@
+// ---------------------------------------------------------------------------
+// StoreSight additions on top of Mazer.
+// Kept in one partial so the diff against upstream Mazer stays easy to read.
+// ---------------------------------------------------------------------------
+
+// KPI icon tones (Mazer only ships purple/blue/green/red with fixed colours)
+$ss-tones: (
+    primary: $brand,
+    warning: $brand-accent,
+    success: #2b8a3e,
+    danger: #e8590c,
+    info: #4263eb,
+);
+
+// #app prefix: Mazer's dark theme re-declares .stats-icon inside
+// html[data-bs-theme=dark], so plain class selectors lose there.
+@each $name, $color in $ss-tones {
+    #app .stats-icon.ss-tone-#{$name} {
+        background-color: rgba($color, 0.14);
+        i { color: $color; }
+    }
+}
+
+.ss-kpi {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0.5rem 1.25rem rgba(31, 59, 77, 0.08);
+    }
+    .min-w-0 { min-width: 0; }
+}
+
+// Logo has dark text; swap to a light variant in dark mode
+#sidebar .logo img { height: 2rem; width: auto; }
+html[data-bs-theme="dark"] .ss-logo-light { display: none; }
+html:not([data-bs-theme="dark"]) .ss-logo-dark { display: none; }
+
+// Tables
+.ss-clickable {
+    cursor: pointer;
+    &:focus-visible { outline: 2px solid $brand; outline-offset: -2px; }
+}
+.ss-sort {
+    color: inherit;
+    font-weight: inherit;
+    text-decoration: none;
+    &:hover, &:focus { color: $brand; }
+}
+.ss-badge { font-weight: 700; }
+#app code.ss-mono { font-size: 0.85rem; color: inherit; }
+tbody { transition: opacity 0.15s ease; }
+
+// Ranked list
+.ss-rank-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background: rgba($brand, 0.12);
+    color: $brand;
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+.progress-sm { height: 0.4rem; }
+
+// Product cards
+.ss-product {
+    transition: border-color 0.15s ease;
+    border: 1px solid transparent;
+    &:hover { border-color: rgba($brand, 0.35); }
+}
+
+// Header data-source switch
+.ss-source .form-select { min-width: 13rem; }
+
+// Playground
+.ss-editor {
+    height: 62vh;
+    min-height: 360px;
+    overflow: hidden;
+    textarea { resize: none; border: 0; font-size: 0.85rem; }
+}
+.ss-preview-frame {
+    border: 2px dashed rgba($brand, 0.25);
+    border-radius: 0.75rem;
+    padding: 1rem;
+}
+
+html[data-bs-theme="dark"] {
+    .ss-rank-no { background: rgba($brand, 0.3); color: #b2f2f0; }
+    .ss-kpi:hover { box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.35); }
+}
