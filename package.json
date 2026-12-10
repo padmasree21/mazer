@@ -1,9 +1,13 @@
 {
   "name": "mazer",
   "version": "2.3.1",
-  "description": "Free and Open-source Bootstrap 5 Admin Dashboard Template and Landing Page",
+  "description": "StoreSight - a JSON-driven store admin built on the Mazer Bootstrap 5 template",
   "scripts": {
     "dev": "vite",
+    "api": "node server/index.js",
+    "start": "node server/index.js",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "data": "python3 scripts/generate-data.py",
     "build": "vite build && npm run prettify",
     "watch": "vite build --watch",
     "prod-rtl": "npm run build && rtl",
@@ -72,6 +76,7 @@
     "bestzip": "^2.2.1",
     "browser-sync": "^2.27.11",
     "browser-sync-webpack-plugin": "^2.3.0",
+    "express": "^4.21.2",
     "postcss": "^8.4.20",
     "prettier": "^3.0.3",
     "release-it": "^15.5.1",
