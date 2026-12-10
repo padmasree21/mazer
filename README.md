@@ -16,6 +16,16 @@ REST API, and the components behave the same with both.
 | **Data** | `src/static/data/data.json` (static mode) or `GET/PATCH/POST /api/...` (API mode) |
 | **Tests** | 23 tests with Node's built-in runner: query logic, data transforms, spec validation, formatters and the REST API |
 
+### Screenshots
+
+| Overview (light) | Overview (dark) |
+|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Dashboard dark](docs/screenshots/dashboard-dark.png) |
+| **Orders: detail modal, status update via PATCH** | **Products: card grid + form generated from JSON** |
+| ![Orders](docs/screenshots/orders-modal.png) | ![Products](docs/screenshots/products.png) |
+| **Spec Playground** | **Mobile (390 px)** |
+| ![Playground](docs/screenshots/playground.png) | <img src="docs/screenshots/mobile.png" width="260" alt="Mobile"> |
+
 ---
 
 ## Quick start
