@@ -15,7 +15,7 @@ export async function renderNotice(config, ctx) {
     const shown = rows.slice(0, config.maxItems || 4)
     const rest = rows.length - shown.length
 
-    return h('div', { class: `alert alert-light-${config.tone || 'info'} d-flex align-items-center gap-3 mb-4`, role: 'alert' },
+    return h('div', { class: `alert alert-light-${config.tone || 'info'} d-flex flex-column flex-md-row align-items-start align-items-md-center gap-2 gap-md-3 mb-4`, role: 'alert' },
         icon(`${config.icon || 'bi-info-circle'} fs-4 flex-shrink-0`),
         h('div', { class: 'flex-grow-1', style: { minWidth: 0 } },
             h('div', { class: 'fw-bold' }, interpolate(config.title, { count: rows.length })),

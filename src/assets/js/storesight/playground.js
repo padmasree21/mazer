@@ -30,7 +30,7 @@ const presets = {
     'KPIs + chart': {
         page: { title: 'Mini dashboard' },
         rows: [
-            { items: [{ col: 'col-12', type: 'kpis', data: 'kpis', card: false, args: { windowDays: 14 } }] },
+            { items: [{ col: 'col-12', type: 'kpis', data: 'kpis', card: false, args: { windowDays: 30 } }] },
             { items: [{ col: 'col-12', type: 'chart', chart: 'bar', title: 'Revenue by city', data: 'topCities', x: 'label', series: [{ key: 'value', name: 'Revenue', format: 'compactCurrency' }] }] },
         ],
     },

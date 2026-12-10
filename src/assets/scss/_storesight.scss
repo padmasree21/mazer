@@ -21,6 +21,13 @@ $ss-tones: (
     }
 }
 
+.ss-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--ss-kpi-min, 220px)), 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
 .ss-kpi {
     transition: transform 0.15s ease, box-shadow 0.15s ease;
     &:hover {
